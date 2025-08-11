@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Patient – SmartQueue</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #9abfda;
+            color: #0b0b31;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: #ebf5fc;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #0b0b31;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #2a61e1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #2a61e1;
+        }
+
+        a.cancel {
+            color: #f70c0c;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a.cancel:hover {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Edit Patient Details</h2>
+        <form action="/edit/{{ patient.id }}" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="{{ patient.name }}" required>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" value="{{ patient.age }}" required>
+
+            <label for="symptoms">Symptoms:</label>
+            <input type="text" id="symptoms" name="symptoms" value="{{ patient.symptoms }}" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone" value="{{ patient.phone }}" required>
+
+            <div class="buttons">
+                <button type="submit">Update</button>
+                <a href="/" class="cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
